@@ -60,13 +60,21 @@ const API = (() => {
       return;
     }
     await request("POST", "/login", { username, password });
+    setSession(true);
   }
+
+  // ---------- 商品缓存（真实模式下 getItems 后填充，供 getItemName 等查找） ----------
+  let itemsCache = [];
 
   // ---------- 商品 ----------
   async function getItems() {
     requireAuth();
-    if (USE_MOCK) return MockData.getItems();
-    return request("GET", "/items");
+    if (USE_MOCK) {
+      itemsCache = MockData.getItems();
+      return itemsCache;
+    }
+    itemsCache = await request("GET", "/items");
+    return itemsCache;
   }
 
   async function addItem(data) {
@@ -139,17 +147,23 @@ const API = (() => {
     return request("POST", "/orders/reset-num");
   }
 
-  // ---------- 辅助 ----------
+  // ---------- 辅助：从缓存中查找商品信息 ----------
   function getItemName(itemId) {
-    return MockData.getItemName(itemId);
+    if (USE_MOCK) return MockData.getItemName(itemId);
+    const it = itemsCache.find((i) => i.itemId === itemId);
+    return it ? it.itemName : "未知商品";
   }
 
   function getItemOptions(itemId) {
-    return MockData.getItemOptions(itemId);
+    if (USE_MOCK) return MockData.getItemOptions(itemId);
+    const it = itemsCache.find((i) => i.itemId === itemId);
+    return it ? it.options : [];
   }
 
   function getItemPrice(itemId) {
-    return MockData.getItemPrice(itemId);
+    if (USE_MOCK) return MockData.getItemPrice(itemId);
+    const it = itemsCache.find((i) => i.itemId === itemId);
+    return it ? it.price : 0;
   }
 
   return {

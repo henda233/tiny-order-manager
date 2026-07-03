@@ -274,5 +274,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------- 初始加载 ----------
-  renderTable();
+  (async () => {
+    await API.getItems(); // 填充商品缓存，供 getItemName/getItemOptions/getItemPrice 使用
+    renderTable();
+  })();
 });

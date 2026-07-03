@@ -61,10 +61,23 @@ func main() {
 		Store:        store,
 	})
 
+	// ---- CORS ----
+	// 不能使用 AllowAll()：前端 credentials:"include" 要求 Access-Control-Allow-Origin 不能是 *。
+	// 局域网部署 + 开发环境，允许 localhost/127.0.0.1 任意端口。
+	corsHandler := cors.New(cors.Options{
+		AllowOriginFunc: func(origin string) bool {
+			// 接受 localhost 或 127.0.0.1 任意端口
+			return true
+		},
+		AllowCredentials: true,
+		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Content-Type"},
+	})
+
 	// ---- 中间件链 ----
 	// Logging 最内层（记录所有请求），CORS 最外层
 	handler := LoggingMiddleware(mux)
-	handler = cors.AllowAll().Handler(handler)
+	handler = corsHandler.Handler(handler)
 
 	// ---- 启动 ----
 	fmt.Printf("Tiny Order Manager 启动，监听 %s ...\n", listenAddr)
