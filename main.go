@@ -7,7 +7,6 @@ import (
 
 	"github.com/gorilla/sessions"
 	"github.com/henda233/tiny-order-manager/manager"
-	"github.com/rs/cors"
 )
 
 const (
@@ -61,23 +60,18 @@ func main() {
 		Store:        store,
 	})
 
-	// ---- CORS ----
-	// 不能使用 AllowAll()：前端 credentials:"include" 要求 Access-Control-Allow-Origin 不能是 *。
-	// 局域网部署 + 开发环境，允许 localhost/127.0.0.1 任意端口。
-	corsHandler := cors.New(cors.Options{
-		AllowOriginFunc: func(origin string) bool {
-			// 接受 localhost 或 127.0.0.1 任意端口
-			return true
-		},
-		AllowCredentials: true,
-		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
-		AllowedHeaders:   []string{"Content-Type"},
-	})
+	// ---- 静态文件（前端页面） ----
+	// Go 后端直接 serve front/ 目录，前后端同源，不需要 CORS。
+	mux.Handle("GET /{path...}", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/" {
+			http.Redirect(w, r, "/orders.html", http.StatusFound)
+			return
+		}
+		http.FileServer(http.Dir("front")).ServeHTTP(w, r)
+	}))
 
-	// ---- 中间件链 ----
-	// Logging 最内层（记录所有请求），CORS 最外层
+	// ---- 中间件 ----
 	handler := LoggingMiddleware(mux)
-	handler = corsHandler.Handler(handler)
 
 	// ---- 启动 ----
 	fmt.Printf("Tiny Order Manager 启动，监听 %s ...\n", listenAddr)
