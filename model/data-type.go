@@ -90,3 +90,16 @@ func (o *Order) SetOrderOptionsFromJSON(jsonStr string) error {
 	}
 	return json.Unmarshal([]byte(jsonStr), &o.OrderOptions)
 }
+
+// ArchiveToInt 将 bool 转换为 SQLite INTEGER（true→1，false→0）。
+func (o *Order) ArchiveToInt() int {
+	if o.Archive {
+		return 1
+	}
+	return 0
+}
+
+// SetArchiveFromInt 从 SQLite INTEGER 恢复 bool（1→true，0→false）。
+func (o *Order) SetArchiveFromInt(v int) {
+	o.Archive = v != 0
+}
