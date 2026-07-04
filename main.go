@@ -49,6 +49,11 @@ func main() {
 
 	// ---- Session ----
 	store := sessions.NewCookieStore([]byte(sessionSecret))
+	// 显式设置 Cookie 属性，确保手机端浏览器（夸克、Vivo、Edge 等）
+	// 在 HTTP + 局域网 IP 场景下能正常保存 session Cookie。
+	store.Options.SameSite = http.SameSiteLaxMode
+	store.Options.Secure = false
+	store.Options.Path = "/"
 
 	// ---- 路由 ----
 	mux := http.NewServeMux()
