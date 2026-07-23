@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>订单管理系统 - 归档订单统计</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ------ 统计摘要 ------ */
+    .stats-summary {
+      background: var(--color-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .stats-summary .stats-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .stats-total {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: 12px;
+    }
+
+    .stats-total .count {
+      color: var(--color-primary);
+      font-size: 1.2rem;
+    }
+
+    .stats-by-item {
+      list-style: none;
+    }
+
+    .stats-by-item li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.85rem;
+      color: var(--color-text);
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    .stats-by-item li:last-child {
+      border-bottom: none;
+    }
+
+    .stats-by-item .item-name {
+      color: var(--color-text);
+    }
+
+    .stats-by-item .item-count {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 class="page-title">订单管理系统 归档订单统计页面</h1>
+
+  <!-- 统计摘要 -->
+  <div class="stats-summary">
+    <div class="stats-title">📊 统计摘要</div>
+    <div class="stats-total" id="statsTotal"></div>
+    <div class="stats-total" id="statsTotalPrice"></div>
+    <ul class="stats-by-item" id="statsByItem"></ul>
+  </div>
+
+  <!-- 归档订单列表 -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>商品名</th>
+          <th>选项</th>
+          <th>价格</th>
+          <th>备注</th>
+          <th>下单时间</th>
+          <th>修改时间</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="archivedTableBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-icon">📭</div>
+      <p>暂无归档订单</p>
+    </div>
+  </div>
+</div>
+
+<!-- 底部 Tab -->
+<nav class="bottom-tab-bar">
+  <a class="tab" href="items.html">
+    <span class="tab-icon">📋</span> 商品管理
+  </a>
+  <a class="tab" href="orders.html">
+    <span class="tab-icon">📝</span> 订单管理
+  </a>
+  <a class="tab active" href="archived.html">
+    <span class="tab-icon">📊</span> 归档统计
+  </a>
+</nav>
+
+<!-- 确认对话框 -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-msg" id="confirmMsg"></div>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" id="btnConfirmCancel">取消</button>
+      <button class="btn btn-success" id="btnConfirmOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/archived.js"></script>
+</body>
+</html>

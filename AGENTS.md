@@ -56,10 +56,10 @@ cd front && uv run python -m http.server   # 启动前端开发服务器（可�
 
 ### front/ — 前端静态文件
 
-- `login.html`、`items.html`、`orders.html` 三个页面
+- `login.html`、`items.html`、`orders.html`、`archived.html` 四个页面
 - `js/config.js`：`BASE_URL` 配置 + `USE_MOCK` 开关
 - `js/api.js`：API 调用封装
-- `js/login.js`、`js/items.js`、`js/orders.js`：各页面逻辑
+- `js/login.js`、`js/items.js`、`js/orders.js`、`js/archived.js`：各页面逻辑
 
 ### 数据模型
 
@@ -98,6 +98,6 @@ cd front && uv run python -m http.server   # 启动前端开发服务器（可�
 
 ## Notes
 
-- 归档订单统计功能暂不实现（需求文档标记为 TODO）
+- 归档订单统计已实现：`archived.html` 页面包含统计摘要（归档总数、总金额、按商品分组统计）和归档订单列表（支持取消归档）
 - 默认用户 `admin/admin` 在 `Seed()` 中自动创建（仅 users 表为空时）
 - `.gitignore` 已排除 `*.db`、`tools`、`.reasonix`、`.vscode`、`*.exe`
